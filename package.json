@@ -1,27 +1,25 @@
 {
-  "name": "portfoliobharat",
-  "version": "0.1.0",
+  "name": "portfoliobharat-monorepo",
+  "version": "1.0.0",
   "private": true,
+  "workspaces": [
+    "util",
+    "backend",
+    "main-frontend",
+    "admin-frontend"
+  ],
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "@imagekit/next": "^2.1.5",
-    "next": "16.2.6",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
-  },
-  "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.2.6",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "dev": "node scripts/dev.mjs",
+    "dev:backend": "npm run dev --workspace=@portfoliobharat/backend",
+    "dev:main": "npm run dev --workspace=@portfoliobharat/main-frontend",
+    "dev:admin": "npm run dev --workspace=@portfoliobharat/admin-frontend",
+    "build": "npm run build --workspace=@portfoliobharat/util && npm run build --workspace=@portfoliobharat/backend && npm run build --workspace=@portfoliobharat/main-frontend && npm run build --workspace=@portfoliobharat/admin-frontend",
+    "build:util": "npm run build --workspace=@portfoliobharat/util",
+    "build:backend": "npm run build --workspace=@portfoliobharat/backend",
+    "build:main": "npm run build --workspace=@portfoliobharat/main-frontend",
+    "build:admin": "npm run build --workspace=@portfoliobharat/admin-frontend",
+    "db:push": "npm run db:push --workspace=@portfoliobharat/backend",
+    "db:seed": "npm run seed --workspace=@portfoliobharat/backend",
+    "lint": "npm run lint --workspace=@portfoliobharat/main-frontend && npm run lint --workspace=@portfoliobharat/admin-frontend"
   }
 }
