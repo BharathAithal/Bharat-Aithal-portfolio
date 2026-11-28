@@ -196,6 +196,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} min-h-full antialiased`}
     >
       <head>
@@ -206,14 +207,14 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-slate-100 text-slate-900 flex flex-col">
-        <Navbar
-          shortName={profile.shortName}
-          iitkgpLogoUrl={profile.iitkgpLogoUrl}
-          eurgLogoUrl={profile.eurgLogoUrl}
-        />
-        {children}
-      </body>
+        <body suppressHydrationWarning className="min-h-screen bg-slate-100 text-slate-900 flex flex-col">
+          <Navbar
+            shortName={profile.shortName}
+            iitkgpLogoUrl={profile.iitkgpLogoUrl}
+            eurgLogoUrl={profile.eurgLogoUrl}
+          />
+          {children}
+        </body>
     </html>
   );
 }

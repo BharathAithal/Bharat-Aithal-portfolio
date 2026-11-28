@@ -7,6 +7,7 @@ import React, {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
 } from 'react';
 import { useRouter } from 'next/navigation';
 import { CheckCircle2, AlertCircle, X } from 'lucide-react';
@@ -33,8 +34,14 @@ interface AdminContextValue {
 }
 
 const AdminContext = createContext<AdminContextValue | null>(null);
+const emptySubscribe = () => () => {};
 
 export function AdminProvider({ children }: { children: React.ReactNode }) {
+  const hydrated = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
   const router = useRouter();
   const [adminEmail, setAdminEmail] = useState('');
   const [authenticated, setAuthenticated] = useState(false);
@@ -137,6 +144,10 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       router.replace('/login');
     }
   }, [router]);
+
+  if (!hydrated) {
+    return null;
+  }
 
   return (
     <AdminContext.Provider
