@@ -26,6 +26,15 @@ export function getPool(): Pool | null {
       ssl: requiresSsl ? { rejectUnauthorized: false } : undefined,
       max: 10,
       idleTimeoutMillis: 30000,
+      connectionTimeoutMillis: 15000,
+      keepAlive: true,
+    });
+
+    pool.on('error', (err) => {
+      console.error(
+        '[db] Unexpected idle PostgreSQL client error:',
+        err instanceof Error ? err.message : err
+      );
     });
   }
   return pool;
